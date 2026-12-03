@@ -1,0 +1,390 @@
+
+{% extends 'customer/customerbase.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<style>
+    .dashboard-container {
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    .dashboard-heading {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-heading h2 {
+        color: #102A43;
+        font-size: 27px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .dashboard-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .welcome-panel {
+        background: linear-gradient(120deg, #102A43, #1677D2);
+        border-radius: 16px;
+        padding: 30px 32px;
+        color: white;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(16,42,67,0.12);
+    }
+
+    .welcome-panel h3 {
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: #ffffff;
+    }
+
+    .welcome-panel p {
+        color: #DCEBFA;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0;
+        max-width: 650px;
+    }
+
+    .welcome-panel .welcome-icon {
+        position: absolute;
+        right: 45px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 85px;
+        color: rgba(255,255,255,0.13);
+    }
+
+    .section-heading {
+        font-size: 18px;
+        font-weight: 800;
+        color: #102A43;
+        margin-bottom: 20px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .stat-card {
+        display: block;
+        min-width: 0;
+        background: #ffffff;
+        border: 1px solid #E5EDF5;
+        border-radius: 14px;
+        padding: 23px 20px;
+        box-shadow: 0 5px 20px rgba(16,42,67,0.04);
+        transition: 0.25s ease;
+        text-decoration: none !important;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(16,42,67,0.10);
+        border-color: #B9D9F7;
+    }
+
+    .stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 23px;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+    }
+
+    .icon-blue {
+        background: #E8F3FF;
+        color: #1677D2;
+    }
+
+    .icon-green {
+        background: #E6F7EF;
+        color: #16865A;
+    }
+
+    .icon-orange {
+        background: #FFF3E4;
+        color: #D98218;
+    }
+
+    .icon-purple {
+        background: #F1EBFF;
+        color: #7952B3;
+    }
+
+    .stat-arrow {
+        color: #A0AEC0;
+        font-size: 14px;
+    }
+
+    .stat-card h4 {
+        color: #718096;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .stat-card h2 {
+        color: #102A43;
+        font-size: 30px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .quick-actions {
+        margin-top: 35px;
+    }
+
+    .action-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .action-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+        background: #ffffff;
+        border: 1px solid #E5EDF5;
+        border-radius: 12px;
+        transition: 0.2s ease;
+        text-decoration: none !important;
+    }
+
+    .action-card:hover {
+        border-color: #1677D2;
+        background: #F8FBFF;
+        transform: translateY(-2px);
+    }
+
+    .action-icon {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #E8F3FF;
+        color: #1677D2;
+        border-radius: 11px;
+        font-size: 18px;
+    }
+
+    .action-info h4 {
+        color: #102A43;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0 0 5px;
+    }
+
+    .action-info p {
+        color: #718096;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .action-arrow {
+        margin-left: auto;
+        color: #A0AEC0;
+    }
+
+    @media (max-width: 1050px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .dashboard-heading h2 {
+            font-size: 22px;
+        }
+
+        .welcome-panel {
+            padding: 25px 20px;
+        }
+
+        .welcome-panel h3 {
+            font-size: 19px;
+        }
+
+        .welcome-panel .welcome-icon {
+            display: none;
+        }
+
+        .stats-grid,
+        .action-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="dashboard-container">
+
+    <!-- DASHBOARD HEADING -->
+    <div class="dashboard-heading">
+        <h2>Customer Dashboard</h2>
+        <p>Welcome to your MaliYangu customer portal. Manage your insurance services from here.</p>
+    </div>
+
+    <!-- WELCOME PANEL -->
+    <div class="welcome-panel">
+        <h3>Hello, {{ request.user.first_name }}!</h3>
+
+        <p>
+            Welcome back to MaliYangu. You can explore available insurance
+            policies, track your applications, view policy categories
+            and communicate with our support team.
+        </p>
+
+        <i class="fas fa-shield-halved welcome-icon"></i>
+    </div>
+
+    <!-- STATISTICS -->
+    <h3 class="section-heading">Your Account Overview</h3>
+
+    <div class="stats-grid">
+
+        <!-- AVAILABLE POLICY -->
+        <a href="apply-policy" class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon icon-blue">
+                    <i class="fas fa-file-circle-plus"></i>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square stat-arrow"></i>
+            </div>
+
+            <h4>Available Policies</h4>
+            <h2>{{ available_policy }}</h2>
+        </a>
+
+        <!-- APPLIED POLICY -->
+        <a href="history" class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon icon-green">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square stat-arrow"></i>
+            </div>
+
+            <h4>Applied Policies</h4>
+            <h2>{{ applied_policy }}</h2>
+        </a>
+
+        <!-- CATEGORIES -->
+        <a href="/" class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon icon-orange">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square stat-arrow"></i>
+            </div>
+
+            <h4>Policy Categories</h4>
+            <h2>{{ total_category }}</h2>
+        </a>
+
+        <!-- QUESTIONS -->
+        <a href="question-history" class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon icon-purple">
+                    <i class="fas fa-circle-question"></i>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square stat-arrow"></i>
+            </div>
+
+            <h4>Questions Asked</h4>
+            <h2>{{ total_question }}</h2>
+        </a>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+
+        <h3 class="section-heading">Quick Actions</h3>
+
+        <div class="action-grid">
+
+            <a href="apply-policy" class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+
+                <div class="action-info">
+                    <h4>Apply for a Policy</h4>
+                    <p>Explore and apply for available insurance policies.</p>
+                </div>
+
+                <i class="fas fa-chevron-right action-arrow"></i>
+            </a>
+
+            <a href="history" class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-clock-rotate-left"></i>
+                </div>
+
+                <div class="action-info">
+                    <h4>View Policy History</h4>
+                    <p>Check the status of your policy applications.</p>
+                </div>
+
+                <i class="fas fa-chevron-right action-arrow"></i>
+            </a>
+
+            <a href="ask-question" class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+
+                <div class="action-info">
+                    <h4>Contact Support</h4>
+                    <p>Send a question to the support team.</p>
+                </div>
+
+                <i class="fas fa-chevron-right action-arrow"></i>
+            </a>
+
+            <a href="question-history" class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+
+                <div class="action-info">
+                    <h4>Question History</h4>
+                    <p>View your previous questions and responses.</p>
+                </div>
+
+                <i class="fas fa-chevron-right action-arrow"></i>
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

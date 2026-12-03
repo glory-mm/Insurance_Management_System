@@ -1,0 +1,290 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .policy-page {
+        padding: 30px;
+        background: #F4F8FC;
+        min-height: 85vh;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        color: #102A43;
+        font-size: 25px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .page-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .policy-card {
+        background: #fff;
+        border: 1px solid #E5EDF5;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(16, 42, 67, .06);
+        overflow: hidden;
+    }
+
+    .policy-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid #EAF0F6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .policy-header h3 {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .policy-count {
+        background: #E8F3FF;
+        color: #1677D2;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .policy-table {
+        width: 100%;
+        min-width: 950px;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .policy-table thead {
+        background: #F7FAFD;
+    }
+
+    .policy-table th {
+        padding: 17px 18px;
+        color: #718096;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        font-weight: 700;
+        text-align: left;
+        border-bottom: 1px solid #EAF0F6;
+        white-space: nowrap;
+    }
+
+    .policy-table td {
+        padding: 18px;
+        color: #334E68;
+        font-size: 13px;
+        border-bottom: 1px solid #EDF2F7;
+        vertical-align: middle;
+    }
+
+    .policy-table tbody tr:hover {
+        background: #F8FBFF;
+    }
+
+    .policy-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .serial-number {
+        color: #1677D2;
+        font-weight: 700;
+    }
+
+    .policy-name {
+        color: #102A43;
+        font-weight: 700;
+    }
+
+    .category-label {
+        display: inline-block;
+        background: #E8F3FF;
+        color: #1677D2;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .amount {
+        color: #102A43;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .date-text {
+        color: #718096;
+        white-space: nowrap;
+    }
+
+    .edit-btn {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        background: #E8F3FF;
+        color: #1677D2;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .edit-btn:hover {
+        background: #1677D2;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 20px !important;
+        color: #718096 !important;
+    }
+
+    .empty-state i {
+        font-size: 30px;
+        color: #A0AEC0;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .policy-page {
+            padding: 18px 12px;
+        }
+
+        .policy-header {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="policy-page">
+
+    <div class="page-heading">
+        <h2>Policy Management</h2>
+        <p>View, review and update insurance policies available in MaliYangu.</p>
+    </div>
+
+    <div class="policy-card">
+
+        <div class="policy-header">
+            <h3>All Insurance Policies</h3>
+
+            <span class="policy-count">
+                {{ policies|length }} Policies
+            </span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="policy-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Policy Name</th>
+                        <th>Category</th>
+                        <th>Sum Assurance</th>
+                        <th>Premium</th>
+                        <th>Tenure</th>
+                        <th>Creation Date</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for t in policies %}
+                    <tr>
+
+                        <td>
+                            <span class="serial-number">
+                                {{ forloop.counter }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="policy-name">
+                                {{ t.policy_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="category-label">
+                                {{ t.category }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="amount">
+                                {{ t.sum_assurance }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="amount">
+                                {{ t.premium }}
+                            </span>
+                        </td>
+
+                        <td>{{ t.tenure }}</td>
+
+                        <td>
+                            <span class="date-text">
+                                {{ t.creation_date }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a class="edit-btn"
+                               href="{% url 'update-policy' t.id %}"
+                               title="Update Policy">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            <i class="fas fa-file-circle-xmark"></i>
+                            No insurance policies have been added yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

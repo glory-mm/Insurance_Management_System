@@ -1,0 +1,218 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .category-page {
+        padding: 30px;
+        background: #F4F8FC;
+        min-height: 85vh;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        color: #102A43;
+        font-weight: 700;
+        font-size: 25px;
+        margin: 0 0 8px;
+    }
+
+    .page-heading p {
+        color: #718096;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .category-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
+        overflow: hidden;
+        border: 1px solid #E5EDF5;
+    }
+
+    .category-card-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid #EAF0F6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .category-card-header h3 {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .category-count {
+        background: #E8F3FF;
+        color: #1677D2;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .category-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+        min-width: 500px;
+    }
+
+    .category-table thead {
+        background: #F7FAFD;
+    }
+
+    .category-table th {
+        color: #718096;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        font-weight: 700;
+        padding: 17px 25px;
+        border-bottom: 1px solid #EAF0F6;
+        text-align: left;
+    }
+
+    .category-table td {
+        padding: 19px 25px;
+        color: #334E68;
+        font-size: 14px;
+        border-bottom: 1px solid #EDF2F7;
+    }
+
+    .category-table tbody tr:hover {
+        background: #F8FBFF;
+    }
+
+    .category-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .serial-number {
+        color: #1677D2;
+        font-weight: 700;
+    }
+
+    .category-name {
+        color: #102A43;
+        font-weight: 600;
+    }
+
+    .date-text {
+        color: #718096;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 20px !important;
+        color: #718096 !important;
+    }
+
+    .empty-state i {
+        font-size: 30px;
+        color: #A0AEC0;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .category-page {
+            padding: 18px 12px;
+        }
+
+        .category-card-header {
+            padding: 17px;
+        }
+
+        .category-table th,
+        .category-table td {
+            padding: 14px 16px;
+        }
+    }
+</style>
+
+<div class="category-page">
+
+    <div class="page-heading">
+        <h2>Category Management</h2>
+        <p>View and manage the insurance categories available in MaliYangu.</p>
+    </div>
+
+    <div class="category-card">
+
+        <div class="category-card-header">
+            <h3>Insurance Categories</h3>
+
+            <span class="category-count">
+                {{ categories|length }} Categories
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="category-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Category Name</th>
+                        <th>Creation Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for t in categories %}
+                    <tr>
+                        <td>
+                            <span class="serial-number">
+                                {{ forloop.counter }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="category-name">
+                                {{ t.category_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="date-text">
+                                {{ t.creation_date }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="empty-state">
+                            <i class="fas fa-folder-open"></i>
+                            No insurance categories have been added yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

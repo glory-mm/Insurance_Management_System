@@ -1,0 +1,147 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<style>
+    .policy-page {
+        min-height: 75vh;
+        padding: 40px 20px;
+        background: #f4f8fc;
+    }
+
+    .policy-container {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .policy-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .policy-heading h2 {
+        color: #102a43;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .policy-heading p {
+        color: #718096;
+        font-size: 15px;
+    }
+
+    .policy-card {
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 16px;
+        border: 1px solid #e5edf5;
+        box-shadow: 0 8px 30px rgba(16, 42, 67, 0.07);
+    }
+
+    .policy-card label {
+        display: block;
+        color: #243b53;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .policy-card .form-control {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        margin-bottom: 20px;
+        border: 1px solid #d6e0eb;
+        border-radius: 9px;
+        background: #fbfdff;
+        color: #243b53;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .policy-card .form-control:focus {
+        outline: none;
+        border-color: #1684d8;
+        box-shadow: 0 0 0 3px rgba(22, 132, 216, 0.12);
+        background: #ffffff;
+    }
+
+    .policy-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 9px;
+        background: #1677d2;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .policy-btn:hover {
+        background: #102a43;
+    }
+
+    @media (max-width: 600px) {
+        .policy-page {
+            padding: 25px 12px;
+        }
+
+        .policy-card {
+            padding: 22px 18px;
+        }
+
+        .policy-heading h2 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="policy-page">
+
+    <div class="policy-container">
+
+        <div class="policy-heading">
+            <h2>Update Policy</h2>
+            <p>Modify the details of your insurance policy.</p>
+        </div>
+
+        <div class="policy-card">
+
+            <form method="post" autocomplete="off" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <label for="id_category">Category</label>
+                {% render_field policyForm.category class="form-control" %}
+
+                <label for="id_policy_name">Policy Name</label>
+                {% render_field policyForm.policy_name class="form-control" placeholder="Enter policy name" %}
+
+                <label for="id_sum_assurance">Sum Assurance</label>
+                {% render_field policyForm.sum_assurance class="form-control" placeholder="Enter sum assurance" %}
+
+                <label for="id_premium">Premium</label>
+                {% render_field policyForm.premium class="form-control" placeholder="Enter premium amount" %}
+
+                <label for="id_tenure">Tenure</label>
+                {% render_field policyForm.tenure class="form-control" placeholder="Enter policy tenure" %}
+
+                <button type="submit" class="policy-btn">
+                    <i class="fa fa-save"></i> Update Policy
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

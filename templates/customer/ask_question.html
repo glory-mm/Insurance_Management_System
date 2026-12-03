@@ -1,0 +1,235 @@
+
+{% extends 'customer/customerbase.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<style>
+    .support-container {
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+    .page-heading h2 {
+        color: #102A43;
+        font-size: 27px;
+        font-weight: 800;
+        margin: 0 0 8px;
+    }
+
+    .page-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .support-card {
+        background: #ffffff;
+        border: 1px solid #E5EDF5;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(16,42,67,0.05);
+    }
+
+    .support-banner {
+        background: linear-gradient(120deg, #102A43, #1677D2);
+        color: #ffffff;
+        padding: 27px 30px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .support-banner-icon {
+        width: 55px;
+        height: 55px;
+        flex-shrink: 0;
+        background: rgba(255,255,255,0.15);
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+    }
+
+    .support-banner h3 {
+        margin: 0 0 6px;
+        color: #ffffff;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .support-banner p {
+        margin: 0;
+        color: #DCEBFA;
+        font-size: 13px;
+    }
+
+    .support-form {
+        padding: 32px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #34495E;
+        margin-bottom: 10px;
+    }
+
+    .question-textarea {
+        width: 100%;
+        min-height: 190px;
+        padding: 15px;
+        border: 1px solid #D8E1EB;
+        border-radius: 10px;
+        background: #FBFDFF;
+        color: #102A43;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        resize: vertical;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .question-textarea:focus {
+        border-color: #1677D2;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(22,119,210,0.10);
+    }
+
+    .form-hint {
+        color: #718096;
+        font-size: 12px;
+        margin-top: 9px;
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .submit-btn {
+        background: #1677D2;
+        color: #ffffff;
+        border: none;
+        border-radius: 9px;
+        padding: 13px 25px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .submit-btn:hover {
+        background: #102A43;
+        transform: translateY(-2px);
+    }
+
+    .submit-btn i {
+        margin-right: 8px;
+    }
+
+    .support-note {
+        color: #718096;
+        font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+        .page-heading h2 {
+            font-size: 22px;
+        }
+
+        .support-banner {
+            padding: 22px 18px;
+        }
+
+        .support-form {
+            padding: 22px 18px;
+        }
+
+        .support-banner h3 {
+            font-size: 16px;
+        }
+
+        .form-actions {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .submit-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="support-container">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+        <h2>Customer Support</h2>
+        <p>Have a question or experiencing a problem? Send us a message.</p>
+    </div>
+
+    <!-- SUPPORT FORM CARD -->
+    <div class="support-card">
+
+        <div class="support-banner">
+            <div class="support-banner-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+
+            <div>
+                <h3>How Can We Help You?</h3>
+                <p>Our support team is ready to receive your questions.</p>
+            </div>
+        </div>
+
+        <form method="POST" autocomplete="off" class="support-form">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label" for="id_description">
+                    <i class="fas fa-comment-dots"></i>
+                    Describe Your Question or Problem
+                </label>
+
+                {% render_field questionForm.description class="question-textarea" placeholder="Please explain your question or problem in detail..." %}
+
+                <p class="form-hint">
+                    <i class="fas fa-info-circle"></i>
+                    Provide enough information to help our support team understand your concern.
+                </p>
+            </div>
+
+            <div class="form-actions">
+
+                <span class="support-note">
+                    <i class="fas fa-shield-halved"></i>
+                    Your question will be submitted to the support team.
+                </span>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit Question
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,241 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .category-page {
+        padding: 30px;
+        background: #F4F8FC;
+        min-height: 85vh;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .page-header h2 {
+        color: #102A43;
+        font-size: 27px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .page-header p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .category-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(16, 42, 67, 0.06);
+        overflow: hidden;
+        border: 1px solid #E5EDF5;
+    }
+
+    .card-header {
+        padding: 20px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #E8EEF5;
+        gap: 15px;
+    }
+
+    .card-header h4 {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .category-count {
+        background: #FDECEC;
+        color: #D64545;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .category-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+    }
+
+    .category-table thead {
+        background: #F7FAFD;
+    }
+
+    .category-table th {
+        color: #64748B;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        padding: 17px 22px;
+        border-bottom: 1px solid #E8EEF5;
+    }
+
+    .category-table td {
+        padding: 18px 22px;
+        color: #334E68;
+        font-size: 14px;
+        border-bottom: 1px solid #EDF2F7;
+        vertical-align: middle;
+    }
+
+    .category-table tbody tr:hover {
+        background: #F8FBFF;
+    }
+
+    .serial-number {
+        color: #8293A7;
+        font-weight: 600;
+    }
+
+    .category-name {
+        color: #102A43;
+        font-weight: 700;
+    }
+
+    .delete-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background: #FFF0F0;
+        color: #D64545;
+        border-radius: 9px;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .delete-btn:hover {
+        background: #D64545;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 55px 20px;
+        color: #8293A7;
+    }
+
+    .empty-state i {
+        font-size: 35px;
+        margin-bottom: 12px;
+        color: #B8C7D8;
+    }
+
+    .empty-state h4 {
+        color: #334E68;
+        font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+        .category-page {
+            padding: 18px 12px;
+        }
+
+        .card-header {
+            padding: 17px;
+        }
+
+        .page-header h2 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="category-page">
+
+    <div class="page-header">
+        <h2>Delete Category</h2>
+        <p>Manage and remove insurance categories from MaliYangu.</p>
+    </div>
+
+    <div class="category-card">
+
+        <div class="card-header">
+            <h4>Category Records</h4>
+
+            <span class="category-count">
+                {{ categories|length }} Categories
+            </span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="category-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Category Name</th>
+                        <th>Creation Date</th>
+                        <th>Delete Category</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for t in categories %}
+
+                    <tr>
+                        <td class="serial-number">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="category-name">
+                            {{ t.category_name }}
+                        </td>
+
+                        <td>
+                            {{ t.creation_date }}
+                        </td>
+
+                        <td>
+                            <a
+                                class="delete-btn"
+                                href="{% url 'delete-category' t.id %}"
+                                title="Delete Category">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <i class="fas fa-folder-open"></i>
+                                <h4>No Categories Found</h4>
+                                <p>There are currently no categories to display.</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

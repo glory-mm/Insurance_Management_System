@@ -1,0 +1,181 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<style>
+    .customer-page {
+        min-height: 75vh;
+        padding: 40px 20px;
+        background: #f4f8fc;
+    }
+
+    .customer-container {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .customer-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .customer-heading h2 {
+        color: #102a43;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .customer-heading p {
+        color: #718096;
+        font-size: 15px;
+    }
+
+    .customer-card {
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 16px;
+        border: 1px solid #e5edf5;
+        box-shadow: 0 8px 30px rgba(16, 42, 67, 0.07);
+    }
+
+    .form-section-title {
+        color: #1677d2;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 10px 0 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e5edf5;
+    }
+
+    .customer-card label {
+        display: block;
+        color: #243b53;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .customer-card .form-control {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        border: 1px solid #d6e0eb;
+        border-radius: 9px;
+        background: #fbfdff;
+        color: #243b53;
+        font-size: 14px;
+        margin-bottom: 18px;
+        transition: 0.3s;
+    }
+
+    .customer-card .form-control:focus {
+        border-color: #1684d8;
+        box-shadow: 0 0 0 3px rgba(22, 132, 216, 0.12);
+        outline: none;
+        background: #ffffff;
+    }
+
+    .customer-card input[type="file"] {
+        padding: 10px;
+        background: #f8fbff;
+    }
+
+    .update-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 9px;
+        background: #1677d2;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .update-btn:hover {
+        background: #102a43;
+    }
+
+    @media (max-width: 600px) {
+        .customer-page {
+            padding: 25px 12px;
+        }
+
+        .customer-card {
+            padding: 22px 18px;
+        }
+
+        .customer-heading h2 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="customer-page">
+
+    <div class="customer-container">
+
+        <div class="customer-heading">
+            <h2>Update Customer</h2>
+            <p>Manage and update customer account information.</p>
+        </div>
+
+        <div class="customer-card">
+
+            <form method="post" autocomplete="off" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="form-section-title">
+                    Personal Information
+                </div>
+
+                <label for="id_first_name">First Name</label>
+                {% render_field userForm.first_name class="form-control" placeholder="Enter first name" %}
+
+                <label for="id_last_name">Last Name</label>
+                {% render_field userForm.last_name class="form-control" placeholder="Enter last name" %}
+
+                <label for="id_mobile">Mobile</label>
+                {% render_field customerForm.mobile class="form-control" placeholder="Enter mobile number" %}
+
+                <label for="id_address">Address</label>
+                {% render_field customerForm.address class="form-control" placeholder="Enter address" %}
+
+
+                <div class="form-section-title">
+                    Account Information
+                </div>
+
+                <label for="id_username">Username</label>
+                {% render_field userForm.username class="form-control" placeholder="Enter username" %}
+
+                <label for="id_password">Password</label>
+                {% render_field userForm.password class="form-control" placeholder="Enter password" %}
+
+
+                <div class="form-section-title">
+                    Profile Picture
+                </div>
+
+                <label for="id_profile_pic">Upload Profile Picture</label>
+                {% render_field customerForm.profile_pic class="form-control" %}
+
+                <button type="submit" class="update-btn">
+                    <i class="fa fa-save"></i> Update Customer
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

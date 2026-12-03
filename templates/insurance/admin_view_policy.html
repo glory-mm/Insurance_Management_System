@@ -1,0 +1,279 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .policies-page {
+        width: 100%;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        color: #102a43;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 0 0 8px;
+    }
+
+    .page-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .policies-card {
+        background: #ffffff;
+        border: 1px solid #e6edf5;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
+        overflow: hidden;
+    }
+
+    .policies-card-header {
+        padding: 22px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-bottom: 1px solid #edf1f5;
+    }
+
+    .policies-card-header h4 {
+        color: #102a43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .policies-card-header h4 i {
+        color: #1677d2;
+        margin-right: 8px;
+    }
+
+    .record-count {
+        background: #e8f3fc;
+        color: #1677d2;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .policies-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: collapse;
+    }
+
+    .policies-table thead {
+        background: #f4f8fc;
+    }
+
+    .policies-table th {
+        padding: 17px 18px;
+        color: #526579;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 1px solid #e6edf5;
+    }
+
+    .policies-table td {
+        padding: 18px;
+        color: #334e68;
+        font-size: 13px;
+        border-bottom: 1px solid #edf1f5;
+        vertical-align: middle;
+    }
+
+    .policies-table tbody tr:hover {
+        background: #f8fbfe;
+    }
+
+    .serial-number {
+        color: #829ab1;
+        font-weight: 700;
+    }
+
+    .policy-name {
+        color: #102a43;
+        font-weight: 700;
+    }
+
+    .category-badge {
+        display: inline-block;
+        background: #e8f3fc;
+        color: #1677d2;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .amount {
+        color: #1677d2;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .tenure {
+        color: #526579;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .creation-date {
+        color: #718096;
+        white-space: nowrap;
+    }
+
+    .empty-records {
+        padding: 45px 20px;
+        text-align: center;
+        color: #829ab1;
+    }
+
+    .empty-records i {
+        font-size: 35px;
+        margin-bottom: 12px;
+        color: #b9c9d8;
+    }
+
+    .empty-records h4 {
+        color: #334e68;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .empty-records p {
+        font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+        .page-heading h2 {
+            font-size: 21px;
+        }
+
+        .policies-card-header {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="policies-page">
+
+    <div class="page-heading">
+        <h2>Insurance Policies</h2>
+        <p>View and manage the insurance policies available in MaliYangu.</p>
+    </div>
+
+    <div class="policies-card">
+
+        <div class="policies-card-header">
+
+            <h4>
+                <i class="fas fa-file-contract"></i>
+                Available Policies
+            </h4>
+
+            <span class="record-count">
+                {{ policies|length }} Policies
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="policies-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Policy Name</th>
+                        <th>Category</th>
+                        <th>Sum Assurance</th>
+                        <th>Premium</th>
+                        <th>Tenure</th>
+                        <th>Creation Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for t in policies %}
+
+                    <tr>
+
+                        <td class="serial-number">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="policy-name">
+                            {{ t.policy_name }}
+                        </td>
+
+                        <td>
+                            <span class="category-badge">
+                                {{ t.category }}
+                            </span>
+                        </td>
+
+                        <td class="amount">
+                            {{ t.sum_assurance }}
+                        </td>
+
+                        <td class="amount">
+                            {{ t.premium }}
+                        </td>
+
+                        <td class="tenure">
+                            {{ t.tenure }}
+                        </td>
+
+                        <td class="creation-date">
+                            {{ t.creation_date }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7">
+
+                            <div class="empty-records">
+                                <i class="fas fa-folder-open"></i>
+                                <h4>No Policies Found</h4>
+                                <p>No insurance policies have been added yet.</p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

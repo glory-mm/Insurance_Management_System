@@ -1,0 +1,326 @@
+
+{% extends 'customer/customerbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .policy-history-page {
+        padding: 30px;
+        min-height: 85vh;
+        background: #F4F8FC;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .page-header h2 {
+        color: #102A43;
+        font-size: 27px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .page-header p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .history-card {
+        background: #FFFFFF;
+        border: 1px solid #E5EDF5;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(16, 42, 67, 0.05);
+        overflow: hidden;
+    }
+
+    .card-header {
+        padding: 21px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid #E8EEF5;
+    }
+
+    .card-header h3 {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .policy-count {
+        background: #E6F2FF;
+        color: #1677D2;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .history-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+    }
+
+    .history-table thead {
+        background: #F7FAFD;
+    }
+
+    .history-table th {
+        padding: 17px 22px;
+        color: #64748B;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        border-bottom: 1px solid #E8EEF5;
+        text-align: left;
+    }
+
+    .history-table td {
+        padding: 19px 22px;
+        color: #52677D;
+        font-size: 14px;
+        border-bottom: 1px solid #EDF2F7;
+        vertical-align: middle;
+    }
+
+    .history-table tbody tr:hover {
+        background: #F8FBFF;
+    }
+
+    .serial-number {
+        color: #8293A7;
+        font-weight: 700;
+    }
+
+    .policy-name {
+        color: #102A43;
+        font-weight: 700;
+    }
+
+    .date-text {
+        color: #718096;
+        white-space: nowrap;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-approved {
+        background: #E5F7EF;
+        color: #16865D;
+    }
+
+    .status-pending {
+        background: #FFF3E5;
+        color: #C47B24;
+    }
+
+    .status-disapproved {
+        background: #FDECEC;
+        color: #D64545;
+    }
+
+    .status-other {
+        background: #E6F2FF;
+        color: #1677D2;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+    .empty-state i {
+        font-size: 38px;
+        color: #B8C7D8;
+        margin-bottom: 15px;
+    }
+
+    .empty-state h4 {
+        color: #334E68;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: #8293A7;
+        font-size: 13px;
+    }
+
+    .history-note {
+        margin-top: 22px;
+        padding: 15px 18px;
+        background: #EAF4FF;
+        border: 1px solid #D4E8FA;
+        border-radius: 10px;
+        color: #315B80;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .history-note i {
+        color: #1677D2;
+        margin-right: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .policy-history-page {
+            padding: 18px 12px;
+        }
+
+        .page-header h2 {
+            font-size: 23px;
+        }
+
+        .card-header {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="policy-history-page">
+
+    <div class="page-header">
+        <h2>My Policy History</h2>
+        <p>Track your insurance applications and monitor their approval status.</p>
+    </div>
+
+    <div class="history-card">
+
+        <div class="card-header">
+
+            <h3>
+                <i class="fas fa-file-contract" style="color:#1677D2; margin-right:8px;"></i>
+                Policy Application Records
+            </h3>
+
+            <span class="policy-count">
+                {{ policies|length }} Applications
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Policy Name</th>
+                        <th>Applied Date</th>
+                        <th>Application Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for t in policies %}
+
+                    <tr>
+
+                        <td class="serial-number">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="policy-name">
+                            {{ t.Policy }}
+                        </td>
+
+                        <td class="date-text">
+                            {{ t.creation_date }}
+                        </td>
+
+                        <td>
+
+                            {% if t.status == 'Approved' %}
+
+                                <span class="status-badge status-approved">
+                                    <i class="fas fa-check-circle"></i>
+                                    Approved
+                                </span>
+
+                            {% elif t.status == 'Pending' %}
+
+                                <span class="status-badge status-pending">
+                                    <i class="fas fa-clock"></i>
+                                    Pending
+                                </span>
+
+                            {% elif t.status == 'Disapproved' %}
+
+                                <span class="status-badge status-disapproved">
+                                    <i class="fas fa-times-circle"></i>
+                                    Disapproved
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge status-other">
+                                    {{ t.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4">
+
+                            <div class="empty-state">
+                                <i class="fas fa-folder-open"></i>
+
+                                <h4>No Policy Applications Yet</h4>
+
+                                <p>
+                                    You haven't applied for any insurance policies.
+                                    Your application history will appear here.
+                                </p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="history-note">
+        <i class="fas fa-info-circle"></i>
+        Check your application status regularly for updates from the administration team.
+    </div>
+
+</div>
+
+{% endblock content %}

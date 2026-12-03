@@ -1,0 +1,262 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .records-page {
+        width: 100%;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        color: #102a43;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 0 0 8px;
+    }
+
+    .page-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .records-card {
+        background: #ffffff;
+        border: 1px solid #e6edf5;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
+        overflow: hidden;
+    }
+
+    .records-header {
+        padding: 22px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-bottom: 1px solid #edf1f5;
+    }
+
+    .records-header h4 {
+        color: #102a43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .records-header h4 i {
+        color: #1677d2;
+        margin-right: 8px;
+    }
+
+    .record-count {
+        background: #e8f3fc;
+        color: #1677d2;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .records-table {
+        width: 100%;
+        min-width: 750px;
+        border-collapse: collapse;
+    }
+
+    .records-table thead {
+        background: #f4f8fc;
+    }
+
+    .records-table th {
+        padding: 17px 18px;
+        color: #526579;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 1px solid #e6edf5;
+    }
+
+    .records-table td {
+        padding: 18px;
+        color: #334e68;
+        font-size: 13px;
+        border-bottom: 1px solid #edf1f5;
+        vertical-align: middle;
+    }
+
+    .records-table tbody tr:hover {
+        background: #f8fbfe;
+    }
+
+    .serial-number {
+        color: #829ab1;
+        font-weight: 700;
+    }
+
+    .policy-name {
+        color: #102a43;
+        font-weight: 700;
+    }
+
+    .customer-name {
+        font-weight: 600;
+    }
+
+    .date-text {
+        color: #718096;
+        white-space: nowrap;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 20px;
+        background: #e8f3fc;
+        color: #1677d2;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: capitalize;
+    }
+
+    .empty-records {
+        padding: 45px 20px;
+        text-align: center;
+        color: #829ab1;
+    }
+
+    .empty-records i {
+        font-size: 35px;
+        margin-bottom: 12px;
+        color: #b9c9d8;
+    }
+
+    .empty-records h4 {
+        color: #334e68;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .empty-records p {
+        font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+        .page-heading h2 {
+            font-size: 21px;
+        }
+
+        .records-header {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="records-page">
+
+    <div class="page-heading">
+        <h2>Policy Holder Records</h2>
+        <p>Monitor customer insurance applications and their current status.</p>
+    </div>
+
+    <div class="records-card">
+
+        <div class="records-header">
+
+            <h4>
+                <i class="fas fa-file-invoice"></i>
+                Customer Policy Records
+            </h4>
+
+            <span class="record-count">
+                {{ policyrecords|length }} Records
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="records-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Policy Name</th>
+                        <th>Customer Name</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for t in policyrecords %}
+
+                    <tr>
+
+                        <td class="serial-number">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="policy-name">
+                            {{ t.Policy }}
+                        </td>
+
+                        <td class="customer-name">
+                            {{ t.customer }}
+                        </td>
+
+                        <td class="date-text">
+                            {{ t.creation_date }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge">
+                                {{ t.status }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+
+                            <div class="empty-records">
+                                <i class="fas fa-folder-open"></i>
+                                <h4>No Policy Records Found</h4>
+                                <p>There are currently no customer policy records to display.</p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

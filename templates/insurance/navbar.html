@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaliYangu Navigation</title>
+
+    <link rel="stylesheet" href="https://bootstrapcdn.com">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <script src="https://googleapis.com"></script>
+    <script src="https://cloudflare.com"></script>
+    <script src="https://bootstrapcdn.com"></script>
+
+    <style>
+        body {
+            padding-top: 74px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .navbar {
+            background: rgba(16, 42, 67, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 13px 6%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #25a4fa, #0876cf);
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        .navbar-brand span.accent {
+            color: #55b8f5;
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-text-link {
+            color: #dce9f5 !important;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 14px !important;
+            border-radius: 8px;
+            transition: 0.2s ease;
+        }
+
+        .nav-text-link:hover {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.18);
+            margin: 0 8px;
+        }
+
+        .nav-btn-customer {
+            background: #1677d2;
+            color: #ffffff !important;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 17px !important;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s ease;
+        }
+
+        .nav-btn-customer:hover {
+            background: #25a4fa;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn-admin {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff !important;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s ease;
+        }
+
+        .nav-btn-admin:hover {
+            background: #ffffff;
+            color: #102a43 !important;
+            transform: translateY(-1px);
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 10px;
+        }
+
+        .navbar-toggler:focus {
+            outline: none;
+        }
+
+        @media (max-width: 767px) {
+            .navbar {
+                padding: 12px 18px;
+            }
+
+            .nav-group {
+                flex-direction: column;
+                align-items: stretch;
+                padding-top: 14px;
+                gap: 8px;
+            }
+
+            .nav-divider {
+                display: none;
+            }
+
+            .nav-btn-customer,
+            .nav-btn-admin {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+
+        <a class="navbar-brand" href="/">
+            <span class="brand-badge">
+                <i class="fas fa-shield-halved"></i>
+            </span>
+            <div>Mali<span class="accent">Yangu</span></div>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarCollapse"
+                aria-controls="navbarCollapse" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+
+            <div class="navbar-nav nav-group">
+                <a href="/" class="nav-item nav-link nav-text-link">Home</a>
+                <a href="/aboutus" class="nav-item nav-link nav-text-link">About Us</a>
+                <a href="/contactus" class="nav-item nav-link nav-text-link">Contact Us</a>
+
+                <span class="nav-divider"></span>
+
+                <a href="/customer/customerclick" class="nav-item nav-link nav-btn-customer">
+                    <i class="fas fa-user"></i> Customer Portal
+                </a>
+
+                <a href="/adminlogin" class="nav-item nav-link nav-btn-admin">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+</body>
+</html>

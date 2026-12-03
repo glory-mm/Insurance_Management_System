@@ -1,0 +1,289 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .dashboard-page {
+        padding: 30px;
+        background: #F4F8FC;
+        min-height: 85vh;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h2 {
+        color: #102A43;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .dashboard-section-title {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 28px 0 18px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .stat-card {
+        background: #FFFFFF;
+        border: 1px solid #E5EDF5;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 15px rgba(16, 42, 67, 0.05);
+        text-decoration: none !important;
+        display: block;
+        transition: all .25s ease;
+        min-height: 155px;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 9px 24px rgba(16, 42, 67, 0.10);
+        border-color: #B8D9F5;
+    }
+
+    .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+        gap: 10px;
+    }
+
+    .stat-label {
+        color: #64748B;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .stat-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .blue-icon {
+        background: #E6F2FF;
+        color: #1677D2;
+    }
+
+    .navy-icon {
+        background: #E9EFF7;
+        color: #102A43;
+    }
+
+    .green-icon {
+        background: #E5F7EF;
+        color: #16865D;
+    }
+
+    .red-icon {
+        background: #FDECEC;
+        color: #D64545;
+    }
+
+    .orange-icon {
+        background: #FFF3E5;
+        color: #D9822B;
+    }
+
+    .purple-icon {
+        background: #F1EBFF;
+        color: #7655C5;
+    }
+
+    .stat-number {
+        color: #102A43;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .stat-footer {
+        color: #1677D2;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 9px;
+    }
+
+    .dashboard-note {
+        margin-top: 28px;
+        padding: 17px 20px;
+        background: #EAF4FF;
+        border: 1px solid #D4E8FA;
+        border-radius: 12px;
+        color: #315B80;
+        font-size: 13px;
+    }
+
+    .dashboard-note i {
+        margin-right: 8px;
+        color: #1677D2;
+    }
+
+    @media (max-width: 1100px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .dashboard-page {
+            padding: 18px 12px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 23px;
+        }
+
+        .stat-card {
+            min-height: 135px;
+        }
+    }
+</style>
+
+<div class="dashboard-page">
+
+    <div class="dashboard-header">
+        <h2>Admin Dashboard</h2>
+        <p>Welcome to MaliYangu Insurance Management System. Here's your system overview.</p>
+    </div>
+
+    <h4 class="dashboard-section-title">General Overview</h4>
+
+    <div class="stats-grid">
+
+        <a href="admin-view-customer" class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Total Registered Users</span>
+                <div class="stat-icon blue-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <h3 class="stat-number">{{ total_user }}</h3>
+            <div class="stat-footer">View registered users <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="admin-view-policy" class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Listed Policies</span>
+                <div class="stat-icon navy-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+            </div>
+            <h3 class="stat-number">{{ total_policy }}</h3>
+            <div class="stat-footer">View insurance policies <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="admin-view-category" class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Listed Categories</span>
+                <div class="stat-icon purple-icon">
+                    <i class="fas fa-list-alt"></i>
+                </div>
+            </div>
+            <h3 class="stat-number">{{ total_category }}</h3>
+            <div class="stat-footer">View categories <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="admin-question" class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Total Questions</span>
+                <div class="stat-icon orange-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+            <h3 class="stat-number">{{ total_question }}</h3>
+            <div class="stat-footer">View customer questions <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+    </div>
+
+    <h4 class="dashboard-section-title">Policy Applications Overview</h4>
+
+    <div class="stats-grid">
+
+        <a href="admin-view-policy-holder" class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Total Applied Policy Holders</span>
+                <div class="stat-icon blue-icon">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+            </div>
+            <h3 class="stat-number">{{ total_policy_holder }}</h3>
+            <div class="stat-footer">View all applications <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="admin-view-approved-policy-holder" class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Approved Applications</span>
+                <div class="stat-icon green-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+            </div>
+            <h3 class="stat-number">{{ approved_policy_holder }}</h3>
+            <div class="stat-footer">View approved applications <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="admin-view-disapproved-policy-holder" class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Disapproved Applications</span>
+                <div class="stat-icon red-icon">
+                    <i class="fas fa-user-times"></i>
+                </div>
+            </div>
+            <h3 class="stat-number">{{ disapproved_policy_holder }}</h3>
+            <div class="stat-footer">View disapproved applications <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+        <a href="admin-view-waiting-policy-holder" class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Waiting for Approval</span>
+                <div class="stat-icon orange-icon">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+            </div>
+            <h3 class="stat-number">{{ waiting_policy_holder }}</h3>
+            <div class="stat-footer">View pending applications <i class="fas fa-arrow-right"></i></div>
+        </a>
+
+    </div>
+
+    <div class="dashboard-note">
+        <i class="fas fa-info-circle"></i>
+        Select any dashboard card to access its corresponding management section.
+    </div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,359 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .approval-page {
+        width: 100%;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        color: #102a43;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 0 0 8px;
+    }
+
+    .page-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .approval-card {
+        background: #ffffff;
+        border: 1px solid #e6edf5;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(16, 42, 67, 0.06);
+        overflow: hidden;
+    }
+
+    .approval-card-header {
+        padding: 22px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-bottom: 1px solid #edf1f5;
+    }
+
+    .approval-card-header h4 {
+        color: #102a43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .approval-card-header h4 i {
+        color: #1677d2;
+        margin-right: 8px;
+    }
+
+    .record-count {
+        background: #e8f3fc;
+        color: #1677d2;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .approval-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: collapse;
+    }
+
+    .approval-table thead {
+        background: #f4f8fc;
+    }
+
+    .approval-table th {
+        padding: 17px 18px;
+        color: #526579;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 1px solid #e6edf5;
+    }
+
+    .approval-table td {
+        padding: 18px;
+        color: #334e68;
+        font-size: 13px;
+        border-bottom: 1px solid #edf1f5;
+        vertical-align: middle;
+    }
+
+    .approval-table tbody tr:hover {
+        background: #f8fbfe;
+    }
+
+    .serial-number {
+        color: #829ab1;
+        font-weight: 700;
+    }
+
+    .policy-name {
+        color: #102a43;
+        font-weight: 700;
+    }
+
+    .customer-name {
+        font-weight: 600;
+    }
+
+    .date-text {
+        color: #718096;
+        white-space: nowrap;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: capitalize;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff4db;
+        color: #a66a00;
+    }
+
+    .status-other {
+        background: #e8f3fc;
+        color: #1677d2;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 13px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: 0.3s;
+    }
+
+    .approve-btn {
+        background: #1677d2;
+        color: #ffffff !important;
+    }
+
+    .approve-btn:hover {
+        background: #102a43;
+    }
+
+    .reject-btn {
+        background: #fff0f0;
+        color: #d64545 !important;
+    }
+
+    .reject-btn:hover {
+        background: #d64545;
+        color: #ffffff !important;
+    }
+
+    .completed-status {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 20px;
+        background: #e8f3fc;
+        color: #1677d2;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .empty-records {
+        padding: 45px 20px;
+        text-align: center;
+        color: #829ab1;
+    }
+
+    .empty-records i {
+        font-size: 35px;
+        margin-bottom: 12px;
+        color: #b9c9d8;
+    }
+
+    .empty-records h4 {
+        color: #334e68;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .empty-records p {
+        font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+        .page-heading h2 {
+            font-size: 21px;
+        }
+
+        .approval-card-header {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="approval-page">
+
+    <div class="page-heading">
+        <h2>Policy Applications</h2>
+        <p>Review customer applications and manage policy approval requests.</p>
+    </div>
+
+    <div class="approval-card">
+
+        <div class="approval-card-header">
+
+            <h4>
+                <i class="fas fa-clipboard-check"></i>
+                Policy Approval Requests
+            </h4>
+
+            <span class="record-count">
+                {{ policyrecords|length }} Applications
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="approval-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Policy Name</th>
+                        <th>Customer Name</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                        <th style="text-align:right;">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for t in policyrecords %}
+
+                    <tr>
+
+                        <td class="serial-number">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="policy-name">
+                            {{ t.Policy }}
+                        </td>
+
+                        <td class="customer-name">
+                            {{ t.customer }}
+                        </td>
+
+                        <td class="date-text">
+                            {{ t.creation_date }}
+                        </td>
+
+                        <td>
+                            {% if t.status == 'Pending' %}
+                                <span class="status-badge status-pending">
+                                    <i class="fas fa-clock"></i>
+                                    {{ t.status }}
+                                </span>
+                            {% else %}
+                                <span class="status-badge status-other">
+                                    {{ t.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        {% if t.status == 'Pending' %}
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a href="{% url 'approve-request' t.id %}"
+                                   class="action-btn approve-btn">
+                                    <i class="fas fa-check"></i>
+                                    Approve
+                                </a>
+
+                                <a href="{% url 'reject-request' t.id %}"
+                                   class="action-btn reject-btn">
+                                    <i class="fas fa-times"></i>
+                                    Reject
+                                </a>
+
+                            </div>
+                        </td>
+
+                        {% else %}
+
+                        <td style="text-align:right;">
+                            <span class="completed-status">
+                                <i class="fas fa-check-circle"></i>
+                                {{ t.status }}
+                            </span>
+                        </td>
+
+                        {% endif %}
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+
+                            <div class="empty-records">
+                                <i class="fas fa-folder-open"></i>
+                                <h4>No Applications Found</h4>
+                                <p>There are currently no policy applications to review.</p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

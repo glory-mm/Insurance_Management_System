@@ -1,0 +1,382 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MaliYangu | Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f8fc;
+            color: #243b53;
+        }
+
+        a {
+            text-decoration: none !important;
+        }
+
+        /* HEADER */
+
+        .admin-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: #102a43;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-toggle {
+            color: #ffffff;
+            font-size: 21px;
+            cursor: pointer;
+            margin-right: 25px;
+            transition: 0.3s;
+        }
+
+        .menu-toggle:hover {
+            color: #55b8f5;
+        }
+
+        .brand-area h3 {
+            color: #ffffff;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-area span {
+            color: #55b8f5;
+        }
+
+        .brand-area small {
+            display: block;
+            color: #b9d4e8;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 17px;
+            background: #1677d2;
+            color: #ffffff !important;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #55b8f5;
+            color: #102a43 !important;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 260px;
+            height: calc(100vh - 70px);
+            background: #102a43;
+            padding: 25px 15px;
+            overflow-y: auto;
+            transition: 0.3s ease;
+            z-index: 900;
+        }
+
+        .profile-area {
+            text-align: center;
+            padding: 5px 0 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            margin-bottom: 20px;
+        }
+
+        .profile-image {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #55b8f5;
+            margin-bottom: 12px;
+        }
+
+        .profile-area h4 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-area p {
+            color: #9fb8cc;
+            font-size: 12px;
+        }
+
+        .sidebar-label {
+            color: #8ca9bf;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 7px;
+            color: #dce9f3;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .sidebar a i {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(85, 184, 245, 0.15);
+            color: #55b8f5;
+        }
+
+        /* CONTENT AREA */
+
+        .content {
+            margin-left: 260px;
+            padding: 100px 30px 40px;
+            min-height: 100vh;
+            background: #f4f8fc;
+            transition: 0.3s ease;
+        }
+
+        #check {
+            display: none;
+        }
+
+        /* COLLAPSED SIDEBAR */
+
+        #check:checked ~ .sidebar {
+            width: 78px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #check:checked ~ .sidebar .profile-area h4,
+        #check:checked ~ .sidebar .profile-area p,
+        #check:checked ~ .sidebar .sidebar-label,
+        #check:checked ~ .sidebar a span {
+            display: none;
+        }
+
+        #check:checked ~ .sidebar .profile-area {
+            padding-bottom: 15px;
+        }
+
+        #check:checked ~ .sidebar .profile-image {
+            width: 45px;
+            height: 45px;
+        }
+
+        #check:checked ~ .sidebar a {
+            justify-content: center;
+            padding: 15px 5px;
+        }
+
+        #check:checked ~ .sidebar a i {
+            font-size: 19px;
+        }
+
+        #check:checked ~ .content {
+            margin-left: 78px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            .admin-header {
+                padding: 0 15px;
+            }
+
+            .brand-area h3 {
+                font-size: 19px;
+            }
+
+            .menu-toggle {
+                margin-right: 15px;
+            }
+
+            .sidebar {
+                left: -260px;
+                width: 260px;
+                box-shadow: 5px 0 20px rgba(0,0,0,0.12);
+            }
+
+            #check:checked ~ .sidebar {
+                left: 0;
+                width: 260px;
+            }
+
+            #check:checked ~ .sidebar .profile-area h4,
+            #check:checked ~ .sidebar .profile-area p,
+            #check:checked ~ .sidebar .sidebar-label,
+            #check:checked ~ .sidebar a span {
+                display: block;
+            }
+
+            #check:checked ~ .sidebar .profile-image {
+                width: 85px;
+                height: 85px;
+            }
+
+            #check:checked ~ .sidebar a {
+                justify-content: flex-start;
+                padding: 14px 16px;
+            }
+
+            .content,
+            #check:checked ~ .content {
+                margin-left: 0;
+                padding: 95px 15px 30px;
+            }
+
+            .logout-btn {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .brand-area h3 {
+                font-size: 16px;
+            }
+
+            .brand-area small {
+                font-size: 8px;
+            }
+
+            .admin-header {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <input type="checkbox" id="check">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+
+        <label for="check" class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </label>
+
+        <div class="brand-area">
+            <h3>Mali<span>Yangu</span></h3>
+            <small>Insurance Management</small>
+        </div>
+
+        <div class="header-right">
+            <a href="/logout" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+
+    </header>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="profile-area">
+
+            <img src="{% static 'image/admin.png' %}"
+                 class="profile-image"
+                 alt="Admin Profile">
+
+            <h4>Administrator</h4>
+            <p>System Management</p>
+
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <a href="/admin-dashboard">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/admin-view-customer">
+            <i class="fas fa-users"></i>
+            <span>Customers</span>
+        </a>
+
+        <a href="/admin-category">
+            <i class="fas fa-list-alt"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="/admin-policy">
+            <i class="fas fa-file-contract"></i>
+            <span>Policies</span>
+        </a>
+
+        <a href="/admin-question">
+            <i class="fas fa-question-circle"></i>
+            <span>Questions</span>
+        </a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+        {% block content %}
+        {% endblock content %}
+
+    </main>
+
+</body>
+</html>

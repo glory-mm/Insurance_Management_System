@@ -1,0 +1,337 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .dashboard-page {
+        padding: 30px;
+        background: #F4F8FC;
+        min-height: 85vh;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .dashboard-heading {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-heading h2 {
+        color: #102A43;
+        font-size: 27px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .dashboard-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .section-heading {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 30px 0 18px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .dashboard-card {
+        background: #fff;
+        border: 1px solid #E5EDF5;
+        border-radius: 14px;
+        padding: 23px;
+        min-height: 145px;
+        box-shadow: 0 5px 20px rgba(16, 42, 67, .05);
+        transition: .25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(16, 42, 67, .10);
+    }
+
+    .action-card {
+        text-decoration: none !important;
+        display: block;
+        color: inherit;
+    }
+
+    .action-card h3 {
+        color: #102A43;
+        font-size: 15px;
+        font-weight: 700;
+        margin: 18px 0 0;
+    }
+
+    .action-card p {
+        color: #718096;
+        font-size: 12px;
+        margin: 6px 0 0;
+    }
+
+    .icon-box {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #E8F3FF;
+        color: #1677D2;
+        font-size: 19px;
+    }
+
+    .stat-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 165px;
+    }
+
+    .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .stat-label {
+        color: #718096;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .stat-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 18px;
+    }
+
+    .stat-number {
+        color: #102A43;
+        font-size: 30px;
+        font-weight: 700;
+        margin-top: 18px;
+    }
+
+    .stat-caption {
+        color: #A0AEC0;
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+    .blue-icon {
+        background: #E8F3FF;
+        color: #1677D2;
+    }
+
+    .green-icon {
+        background: #E6F7EF;
+        color: #219653;
+    }
+
+    .red-icon {
+        background: #FDECEC;
+        color: #E05252;
+    }
+
+    .orange-icon {
+        background: #FFF3E5;
+        color: #E69535;
+    }
+
+    .dashboard-note {
+        margin-top: 28px;
+        padding: 18px 20px;
+        background: #E8F3FF;
+        border-radius: 12px;
+        color: #315A7D;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 1100px) {
+        .dashboard-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .dashboard-page {
+            padding: 20px 13px;
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .dashboard-heading h2 {
+            font-size: 23px;
+        }
+
+        .dashboard-card {
+            min-height: 130px;
+        }
+    }
+</style>
+
+<div class="dashboard-page">
+
+    <div class="dashboard-heading">
+        <h2>Admin Dashboard</h2>
+        <p>Welcome to MaliYangu. Manage your insurance operations from one place.</p>
+    </div>
+
+    <!-- POLICY MANAGEMENT -->
+
+    <h3 class="section-heading">Policy Management</h3>
+
+    <div class="dashboard-grid">
+
+        <a href="admin-view-policy" class="action-card">
+            <div class="dashboard-card">
+                <div class="icon-box">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>View Policies</h3>
+                <p>Browse all insurance policies</p>
+            </div>
+        </a>
+
+        <a href="admin-add-policy" class="action-card">
+            <div class="dashboard-card">
+                <div class="icon-box">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <h3>Add Policy</h3>
+                <p>Create a new insurance policy</p>
+            </div>
+        </a>
+
+        <a href="admin-update-policy" class="action-card">
+            <div class="dashboard-card">
+                <div class="icon-box">
+                    <i class="fas fa-pen"></i>
+                </div>
+                <h3>Update Policy</h3>
+                <p>Edit existing policy details</p>
+            </div>
+        </a>
+
+        <a href="admin-delete-policy" class="action-card">
+            <div class="dashboard-card">
+                <div class="icon-box">
+                    <i class="fas fa-trash"></i>
+                </div>
+                <h3>Delete Policy</h3>
+                <p>Manage unwanted policies</p>
+            </div>
+        </a>
+
+    </div>
+
+    <!-- POLICY APPLICATION STATISTICS -->
+
+    <h3 class="section-heading">Policy Application Overview</h3>
+
+    <div class="dashboard-grid">
+
+        <a href="admin-view-policy-holder" class="action-card">
+            <div class="dashboard-card stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Total Applied Policy Holders</span>
+                    <span class="stat-icon blue-icon">
+                        <i class="fas fa-users"></i>
+                    </span>
+                </div>
+
+                <div>
+                    <div class="stat-number">{{ total_policy_holder }}</div>
+                    <div class="stat-caption">All policy applications</div>
+                </div>
+
+            </div>
+        </a>
+
+        <a href="admin-view-approved-policy-holder" class="action-card">
+            <div class="dashboard-card stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Approved Policy Holders</span>
+                    <span class="stat-icon green-icon">
+                        <i class="fas fa-user-check"></i>
+                    </span>
+                </div>
+
+                <div>
+                    <div class="stat-number">{{ approved_policy_holder }}</div>
+                    <div class="stat-caption">Approved applications</div>
+                </div>
+
+            </div>
+        </a>
+
+        <a href="admin-view-disapproved-policy-holder" class="action-card">
+            <div class="dashboard-card stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Disapproved Policy Holders</span>
+                    <span class="stat-icon red-icon">
+                        <i class="fas fa-user-times"></i>
+                    </span>
+                </div>
+
+                <div>
+                    <div class="stat-number">{{ disapproved_policy_holder }}</div>
+                    <div class="stat-caption">Disapproved applications</div>
+                </div>
+
+            </div>
+        </a>
+
+        <a href="admin-view-waiting-policy-holder" class="action-card">
+            <div class="dashboard-card stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Waiting for Approval</span>
+                    <span class="stat-icon orange-icon">
+                        <i class="fas fa-clock"></i>
+                    </span>
+                </div>
+
+                <div>
+                    <div class="stat-number">{{ waiting_policy_holder }}</div>
+                    <div class="stat-caption">Applications awaiting review</div>
+                </div>
+
+            </div>
+        </a>
+
+    </div>
+
+    <div class="dashboard-note">
+        <i class="fas fa-info-circle"></i>
+        <strong>Dashboard overview:</strong>
+        These figures are supplied by your existing Django dashboard view.
+        They will update according to the values returned by your database.
+    </div>
+
+</div>
+
+{% endblock content %}

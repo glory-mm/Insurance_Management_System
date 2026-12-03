@@ -1,0 +1,305 @@
+
+{% extends 'customer/customerbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .history-page {
+        padding: 30px;
+        min-height: 85vh;
+        background: #F4F8FC;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .history-header {
+        margin-bottom: 25px;
+    }
+
+    .history-header h2 {
+        color: #102A43;
+        font-size: 27px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .history-header p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .history-card {
+        background: #FFFFFF;
+        border: 1px solid #E5EDF5;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(16, 42, 67, 0.05);
+        overflow: hidden;
+    }
+
+    .card-header {
+        padding: 21px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid #E8EEF5;
+    }
+
+    .card-header h3 {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .question-count {
+        background: #E6F2FF;
+        color: #1677D2;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .history-table {
+        width: 100%;
+        min-width: 750px;
+        border-collapse: collapse;
+    }
+
+    .history-table thead {
+        background: #F7FAFD;
+    }
+
+    .history-table th {
+        padding: 17px 20px;
+        color: #64748B;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        border-bottom: 1px solid #E8EEF5;
+        text-align: left;
+    }
+
+    .history-table td {
+        padding: 19px 20px;
+        color: #52677D;
+        font-size: 13px;
+        line-height: 1.7;
+        border-bottom: 1px solid #EDF2F7;
+        vertical-align: top;
+    }
+
+    .history-table tbody tr:hover {
+        background: #F8FBFF;
+    }
+
+    .serial-number {
+        color: #8293A7;
+        font-weight: 700;
+    }
+
+    .question-text {
+        color: #102A43;
+        font-weight: 600;
+        min-width: 200px;
+    }
+
+    .comment-text {
+        min-width: 200px;
+    }
+
+    .pending-response {
+        display: inline-block;
+        background: #FFF3E5;
+        color: #C47B24;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .response-available {
+        display: inline-block;
+        background: #E5F7EF;
+        color: #16865D;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .date-text {
+        white-space: nowrap;
+        color: #718096;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+    .empty-state i {
+        font-size: 38px;
+        color: #B8C7D8;
+        margin-bottom: 15px;
+    }
+
+    .empty-state h4 {
+        color: #334E68;
+        font-weight: 700;
+        font-size: 17px;
+    }
+
+    .empty-state p {
+        color: #8293A7;
+        font-size: 13px;
+    }
+
+    .history-note {
+        margin-top: 22px;
+        padding: 15px 18px;
+        background: #EAF4FF;
+        border: 1px solid #D4E8FA;
+        border-radius: 10px;
+        color: #315B80;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .history-note i {
+        color: #1677D2;
+        margin-right: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .history-page {
+            padding: 18px 12px;
+        }
+
+        .history-header h2 {
+            font-size: 23px;
+        }
+
+        .card-header {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="history-page">
+
+    <div class="history-header">
+        <h2>My Question History</h2>
+        <p>View the questions you have submitted and responses from our administration team.</p>
+    </div>
+
+    <div class="history-card">
+
+        <div class="card-header">
+            <h3>
+                <i class="fas fa-comments" style="color:#1677D2; margin-right:8px;"></i>
+                Asked Question History
+            </h3>
+
+            <span class="question-count">
+                {{ questions|length }} Questions
+            </span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Your Question</th>
+                        <th>Admin Response</th>
+                        <th>Asked Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for t in questions %}
+
+                    <tr>
+
+                        <td class="serial-number">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="question-text">
+                            {{ t.description }}
+                        </td>
+
+                        <td class="comment-text">
+
+                            {% if t.admin_comment %}
+                                <span class="response-available">
+                                    <i class="fas fa-check-circle"></i>
+                                    Responded
+                                </span>
+                                <br>
+                                {{ t.admin_comment }}
+                            {% else %}
+                                <span class="pending-response">
+                                    <i class="fas fa-clock"></i>
+                                    Awaiting Response
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <td class="date-text">
+                            {{ t.asked_date }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4">
+
+                            <div class="empty-state">
+                                <i class="fas fa-comment-slash"></i>
+
+                                <h4>No Questions Yet</h4>
+
+                                <p>
+                                    You haven't submitted any questions.
+                                    Your question history will appear here.
+                                </p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="history-note">
+        <i class="fas fa-info-circle"></i>
+        Check this page regularly to see whether the administration team has responded to your questions.
+    </div>
+
+</div>
+
+{% endblock content %}

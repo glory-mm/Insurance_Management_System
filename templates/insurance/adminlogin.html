@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+{% load widget_tweaks %}
+{% load static %}
+
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MaliYangu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f7fc;
+            color: #10264a;
+        }
+
+        /* MAIN LOGIN AREA */
+
+        .login-wrapper {
+            min-height: 750px;
+            padding: 65px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at top right, #d8edff, transparent 35%),
+                #f3f7fc;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(16, 38, 74, 0.12);
+            animation: appear 0.8s ease;
+        }
+
+        /* LEFT SIDE */
+
+        .login-info {
+            position: relative;
+            padding: 65px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(5, 28, 65, 0.96),
+                    rgba(7, 100, 177, 0.90)
+                ),
+                url('{% static "image/homepage.jpg" %}');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .brand-label {
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            color: #8bd1ff;
+            margin-bottom: 30px;
+        }
+
+        .login-info h1 {
+            font-size: clamp(32px, 4vw, 46px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .login-info h1 span {
+            color: #59baff;
+        }
+
+        .login-info p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #d7e7f8;
+            max-width: 400px;
+        }
+
+        .info-bottom {
+            margin-top: 55px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .info-bottom strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info-bottom span {
+            font-size: 12px;
+            color: #c4ddf4;
+        }
+
+        /* RIGHT LOGIN FORM */
+
+        .login-form-section {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-text {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #0789e8;
+            margin-bottom: 12px;
+        }
+
+        .login-form-section h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #10264a;
+            margin-bottom: 12px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: #8491a4;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        /* FORM FIELDS */
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #304563;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 1px solid #e0e8f1;
+            border-radius: 9px;
+            background: #f8fafd;
+            color: #10264a;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #168fe5;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(22,143,229,0.10);
+        }
+
+        .form-control::placeholder {
+            color: #aab5c4;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            height: 53px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #1598f5, #0872ce);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 12px;
+            box-shadow: 0 9px 22px rgba(8,126,216,0.22);
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 27px rgba(8,126,216,0.35);
+        }
+
+        .login-footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #9aa6b5;
+            font-size: 12px;
+        }
+
+        .login-footer span {
+            color: #168fe5;
+            font-weight: 700;
+        }
+
+        /* ANIMATION */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 850px) {
+
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+
+            .login-info {
+                padding: 45px 35px;
+                min-height: 300px;
+            }
+
+            .info-bottom {
+                margin-top: 30px;
+            }
+
+            .login-form-section {
+                padding: 45px 35px;
+            }
+
+        }
+
+        @media(max-width: 500px) {
+
+            .login-wrapper {
+                padding: 35px 15px;
+            }
+
+            .login-info {
+                padding: 35px 25px;
+            }
+
+            .login-form-section {
+                padding: 40px 25px;
+            }
+
+            .login-form-section h2 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    {% include "insurance/navbar.html" %}
+
+
+    <!-- LOGIN SECTION -->
+
+    <section class="login-wrapper">
+
+        <div class="login-container">
+
+            <!-- LEFT INFORMATION PANEL -->
+
+            <div class="login-info">
+
+                <div class="brand-label">
+                    MALIYANGU
+                </div>
+
+                <h1>
+                    Protecting Your
+                    <span>Tomorrow,</span>
+                    Starting Today.
+                </h1>
+
+                <p>
+                    Welcome to MaliYangu. Your trusted insurance
+                    management platform, designed to make protecting
+                    what matters simple, convenient and secure.
+                </p>
+
+                <div class="info-bottom">
+
+                    <strong>Your Protection. Your Peace of Mind.</strong>
+
+                    <span>
+                        Smart insurance management starts here.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT LOGIN PANEL -->
+
+            <div class="login-form-section">
+
+                <div class="welcome-text">
+                    WELCOME BACK
+                </div>
+
+                <h2>Sign In</h2>
+
+                <p class="login-subtitle">
+                    Enter your account details to access
+                    your MaliYangu account.
+                </p>
+
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+
+                        <label>Username</label>
+
+                        {% render_field form.username class="form-control" placeholder="Enter your username" %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Password</label>
+
+                        {% render_field form.password class="form-control" placeholder="Enter your password" %}
+
+                    </div>
+
+
+                    <button type="submit" class="login-btn">
+                        Login to Your Account →
+                    </button>
+
+                </form>
+
+
+                <div class="login-footer">
+                    <span>🛡</span> MaliYangu Insurance Management System
+                    <br><br>
+                    Your future deserves protection.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {% include "insurance/footer.html" %}
+
+</body>
+
+</html>

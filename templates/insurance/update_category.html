@@ -1,0 +1,134 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<style>
+    .category-page {
+        padding: 45px 20px;
+        min-height: 75vh;
+        background: #f4f8fc;
+    }
+
+    .category-container {
+        max-width: 750px;
+        margin: 0 auto;
+    }
+
+    .category-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .category-heading h2 {
+        color: #102a43;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .category-heading p {
+        color: #718096;
+        font-size: 15px;
+    }
+
+    .category-card {
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(16, 42, 67, 0.07);
+        border: 1px solid #e5edf5;
+    }
+
+    .category-card label {
+        display: block;
+        color: #243b53;
+        font-weight: 700;
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+    .category-card input[type=text] {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1px solid #d6e0eb;
+        border-radius: 9px;
+        font-size: 15px;
+        color: #243b53;
+        background: #fbfdff;
+        transition: 0.3s;
+    }
+
+    .category-card input[type=text]:focus {
+        outline: none;
+        border-color: #1684d8;
+        box-shadow: 0 0 0 3px rgba(22, 132, 216, 0.12);
+        background: #ffffff;
+    }
+
+    .update-btn {
+        width: 100%;
+        margin-top: 25px;
+        padding: 14px;
+        border: none;
+        border-radius: 9px;
+        background: #1677d2;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .update-btn:hover {
+        background: #102a43;
+    }
+
+    @media (max-width: 600px) {
+        .category-page {
+            padding: 30px 15px;
+        }
+
+        .category-card {
+            padding: 25px 18px;
+        }
+
+        .category-heading h2 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="category-page">
+
+    <div class="category-container">
+
+        <div class="category-heading">
+            <h2>Update Category</h2>
+            <p>Make changes to your insurance category information.</p>
+        </div>
+
+        <div class="category-card">
+
+            <form method="post" autocomplete="off" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <label for="id_category_name">Category Name</label>
+
+                {% render_field categoryForm.category_name class="form-control" placeholder="Enter category name" %}
+
+                <button type="submit" class="update-btn">
+                    Update Category
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

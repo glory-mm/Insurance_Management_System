@@ -1,0 +1,119 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logged Out | MaliYangu</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f8fc;
+            color: #102a43;
+        }
+
+        .logout-section {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .logout-card {
+            width: 100%;
+            max-width: 850px;
+            background: #ffffff;
+            padding: 45px 30px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(16, 42, 67, 0.08);
+        }
+
+        .logout-card img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 25px;
+        }
+
+        .logout-card h1 {
+            color: #102a43;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .logout-card p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .logout-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 30px;
+            background: #1677d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #102a43;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .logout-card {
+                padding: 30px 18px;
+            }
+
+            .logout-card h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include "insurance/navbar.html" %}
+
+    <main class="logout-section">
+        <div class="logout-card">
+
+            <img src="{% static 'image/logout_img.png' %}" alt="Logout illustration">
+
+            <h1>You Have Been Logged Out</h1>
+
+            <p>
+                Thank you for using MaliYangu.
+                Your session has ended successfully.
+            </p>
+
+            <a href="/" class="logout-btn">
+                Return to Home
+            </a>
+
+
+        </div>
+    </main>
+
+    {% include "insurance/footer.html" %}
+
+</body>
+</html>

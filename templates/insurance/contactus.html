@@ -1,0 +1,200 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Send Feedback | MaliYangu</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f4f8fc;
+            color: #102a43;
+        }
+
+        .feedback-section {
+            min-height: 75vh;
+            padding: 55px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .feedback-container {
+            width: 100%;
+            max-width: 750px;
+        }
+
+        .feedback-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .feedback-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 18px;
+            background: #e3f3ff;
+            color: #1677d2;
+            font-size: 30px;
+        }
+
+        .feedback-heading h2 {
+            color: #102a43;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .feedback-heading p {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .feedback-card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #e5edf5;
+            box-shadow: 0 10px 35px rgba(16, 42, 67, 0.07);
+        }
+
+        .feedback-card p {
+            margin-bottom: 18px;
+        }
+
+        .feedback-card label {
+            display: block;
+            color: #243b53;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .feedback-card input:not([type="submit"]),
+        .feedback-card textarea,
+        .feedback-card select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d6e0eb;
+            border-radius: 9px;
+            background: #fbfdff;
+            color: #243b53;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .feedback-card textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .feedback-card input:focus,
+        .feedback-card textarea:focus,
+        .feedback-card select:focus {
+            outline: none;
+            border-color: #1684d8;
+            box-shadow: 0 0 0 3px rgba(22, 132, 216, 0.12);
+            background: #ffffff;
+        }
+
+        .feedback-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #1677d2;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .feedback-btn:hover {
+            background: #102a43;
+        }
+
+        @media (max-width: 600px) {
+            .feedback-section {
+                padding: 35px 14px;
+            }
+
+            .feedback-card {
+                padding: 24px 18px;
+            }
+
+            .feedback-heading h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include "insurance/navbar.html" %}
+
+    <main class="feedback-section">
+
+        <div class="feedback-container">
+
+            <div class="feedback-heading">
+
+                <div class="feedback-icon">
+                    &#9993;
+                </div>
+
+                <h2>We Value Your Feedback</h2>
+
+                <p>
+                    Your opinions help us improve MaliYangu.
+                    Share your thoughts, suggestions or experience with us.
+                </p>
+
+            </div>
+
+            <div class="feedback-card">
+
+                <form method="POST" autocomplete="off">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <input type="submit"
+                        value="Send Message"
+                        class="feedback-btn">
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    {% include "insurance/footer.html" %}
+
+</body>
+</html>

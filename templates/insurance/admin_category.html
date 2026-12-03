@@ -1,0 +1,262 @@
+
+{% extends 'insurance/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .category-dashboard {
+        padding: 30px;
+        min-height: 85vh;
+        background: #F4F8FC;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .category-header {
+        margin-bottom: 30px;
+    }
+
+    .category-header h2 {
+        color: #102A43;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0 0 8px;
+    }
+
+    .category-header p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .section-heading {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .category-action {
+        background: #FFFFFF;
+        border: 1px solid #E5EDF5;
+        border-radius: 15px;
+        padding: 25px 22px;
+        min-height: 205px;
+        text-decoration: none !important;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 16px rgba(16, 42, 67, 0.05);
+        transition: all .25s ease;
+    }
+
+    .category-action:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(16, 42, 67, 0.10);
+        border-color: #B8D9F5;
+    }
+
+    .action-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        margin-bottom: 23px;
+    }
+
+    .icon-blue {
+        background: #E6F2FF;
+        color: #1677D2;
+    }
+
+    .icon-green {
+        background: #E5F7EF;
+        color: #16865D;
+    }
+
+    .icon-purple {
+        background: #F1EBFF;
+        color: #7655C5;
+    }
+
+    .icon-red {
+        background: #FDECEC;
+        color: #D64545;
+    }
+
+    .action-title {
+        color: #102A43;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .action-description {
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .action-link {
+        color: #1677D2;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: auto;
+    }
+
+    .action-link i {
+        margin-left: 5px;
+        transition: margin .2s ease;
+    }
+
+    .category-action:hover .action-link i {
+        margin-left: 10px;
+    }
+
+    .category-info {
+        margin-top: 30px;
+        background: #EAF4FF;
+        border: 1px solid #D4E8FA;
+        border-radius: 12px;
+        padding: 17px 20px;
+        color: #315B80;
+        font-size: 13px;
+    }
+
+    .category-info i {
+        color: #1677D2;
+        margin-right: 8px;
+    }
+
+    @media (max-width: 1100px) {
+        .category-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .category-dashboard {
+            padding: 18px 12px;
+        }
+
+        .category-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .category-header h2 {
+            font-size: 23px;
+        }
+
+        .category-action {
+            min-height: 185px;
+        }
+    }
+</style>
+
+<div class="category-dashboard">
+
+    <div class="category-header">
+        <h2>Category Management</h2>
+        <p>Manage insurance categories and organise the policies available on MaliYangu.</p>
+    </div>
+
+    <h4 class="section-heading">Category Operations</h4>
+
+    <div class="category-grid">
+
+        <!-- View Category -->
+        <a href="admin-view-category" class="category-action">
+
+            <div class="action-icon icon-blue">
+                <i class="fas fa-eye"></i>
+            </div>
+
+            <div class="action-title">View Categories</div>
+
+            <div class="action-description">
+                View all existing insurance categories and their details.
+            </div>
+
+            <div class="action-link">
+                View categories <i class="fas fa-arrow-right"></i>
+            </div>
+
+        </a>
+
+        <!-- Add Category -->
+        <a href="admin-add-category" class="category-action">
+
+            <div class="action-icon icon-green">
+                <i class="fas fa-plus"></i>
+            </div>
+
+            <div class="action-title">Add Category</div>
+
+            <div class="action-description">
+                Create a new insurance category for your policy management system.
+            </div>
+
+            <div class="action-link">
+                Add new category <i class="fas fa-arrow-right"></i>
+            </div>
+
+        </a>
+
+        <!-- Update Category -->
+        <a href="admin-update-category" class="category-action">
+
+            <div class="action-icon icon-purple">
+                <i class="fas fa-edit"></i>
+            </div>
+
+            <div class="action-title">Update Category</div>
+
+            <div class="action-description">
+                Edit and update the details of existing insurance categories.
+            </div>
+
+            <div class="action-link">
+                Update category <i class="fas fa-arrow-right"></i>
+            </div>
+
+        </a>
+
+        <!-- Delete Category -->
+        <a href="admin-delete-category" class="category-action">
+
+            <div class="action-icon icon-red">
+                <i class="fas fa-trash-alt"></i>
+            </div>
+
+            <div class="action-title">Delete Category</div>
+
+            <div class="action-description">
+                Remove insurance categories that are no longer required.
+            </div>
+
+            <div class="action-link">
+                Manage deletion <i class="fas fa-arrow-right"></i>
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="category-info">
+        <i class="fas fa-info-circle"></i>
+        Keep your insurance categories organised to make policy management easier.
+    </div>
+
+</div>
+
+{% endblock content %}

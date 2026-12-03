@@ -1,0 +1,370 @@
+
+{% extends 'customer/customerbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .policies-container {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+    .page-heading h2 {
+        color: #102A43;
+        font-size: 27px;
+        font-weight: 800;
+        margin: 0 0 8px;
+    }
+
+    .page-heading p {
+        color: #718096;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .policy-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .summary-card {
+        background: #ffffff;
+        border: 1px solid #E5EDF5;
+        border-radius: 12px;
+        padding: 17px 22px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 4px 15px rgba(16,42,67,0.04);
+    }
+
+    .summary-icon {
+        width: 45px;
+        height: 45px;
+        background: #E8F3FF;
+        color: #1677D2;
+        border-radius: 11px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 19px;
+    }
+
+    .summary-card p {
+        color: #718096;
+        font-size: 12px;
+        margin: 0 0 4px;
+    }
+
+    .summary-card h3 {
+        color: #102A43;
+        font-size: 21px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .policy-table-card {
+        background: #ffffff;
+        border: 1px solid #E5EDF5;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 6px 22px rgba(16,42,67,0.05);
+    }
+
+    .table-heading {
+        padding: 21px 24px;
+        border-bottom: 1px solid #E8EEF5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .table-heading h3 {
+        color: #102A43;
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .table-heading span {
+        color: #718096;
+        font-size: 12px;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .policy-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 950px;
+    }
+
+    .policy-table thead {
+        background: #F4F8FC;
+    }
+
+    .policy-table th {
+        color: #526579;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 16px 15px;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 1px solid #E5EDF5;
+    }
+
+    .policy-table td {
+        padding: 17px 15px;
+        font-size: 13px;
+        color: #526579;
+        border-bottom: 1px solid #EDF1F6;
+        vertical-align: middle;
+    }
+
+    .policy-table tbody tr:hover {
+        background: #F8FBFF;
+    }
+
+    .policy-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .serial-number {
+        color: #94A3B8;
+        font-weight: 700;
+    }
+
+    .policy-name {
+        color: #102A43;
+        font-weight: 700;
+    }
+
+    .category-badge {
+        display: inline-block;
+        background: #E8F3FF;
+        color: #1677D2;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .amount {
+        color: #102A43;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .date-text {
+        white-space: nowrap;
+    }
+
+    .apply-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 15px;
+        background: #1677D2;
+        color: #ffffff !important;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .apply-btn:hover {
+        background: #102A43;
+        transform: translateY(-2px);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+    .empty-icon {
+        width: 65px;
+        height: 65px;
+        background: #E8F3FF;
+        color: #1677D2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        margin: 0 auto 18px;
+        font-size: 26px;
+    }
+
+    .empty-state h3 {
+        color: #102A43;
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: #718096;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        .page-heading h2 {
+            font-size: 22px;
+        }
+
+        .policy-summary {
+            align-items: stretch;
+        }
+
+        .summary-card {
+            width: 100%;
+        }
+
+        .table-heading {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="policies-container">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+        <h2>Available Insurance Policies</h2>
+        <p>Explore the insurance policies available on MaliYangu and choose one that suits your needs.</p>
+    </div>
+
+    <!-- POLICY SUMMARY -->
+    <div class="policy-summary">
+
+        <div class="summary-card">
+            <div class="summary-icon">
+                <i class="fas fa-file-shield"></i>
+            </div>
+
+            <div>
+                <p>Available Policies</p>
+                <h3>{{ policies|length }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- POLICY TABLE -->
+    <div class="policy-table-card">
+
+        <div class="table-heading">
+            <h3><i class="fas fa-list-check"></i> Policy Catalogue</h3>
+            <span>Review policy details before applying</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="policy-table">
+
+                <thead>
+                    <tr>
+                        <th>Serial No.</th>
+                        <th>Policy Name</th>
+                        <th>Category</th>
+                        <th>Sum Assurance</th>
+                        <th>Premium</th>
+                        <th>Tenure</th>
+                        <th>Creation Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for t in policies %}
+
+                    <tr>
+                        <td class="serial-number">{{ forloop.counter }}</td>
+
+                        <td class="policy-name">
+                            {{ t.policy_name }}
+                        </td>
+
+                        <td>
+                            <span class="category-badge">
+                                {{ t.category }}
+                            </span>
+                        </td>
+
+                        <td class="amount">
+                            {{ t.sum_assurance }}
+                        </td>
+
+                        <td class="amount">
+                            {{ t.premium }}
+                        </td>
+
+                        <td>
+                            {{ t.tenure }}
+                        </td>
+
+                        <td class="date-text">
+                            {{ t.creation_date }}
+                        </td>
+
+                        <td>
+                            <a class="apply-btn" href="{% url 'apply' t.id %}">
+                                <i class="fas fa-paper-plane"></i>
+                                Apply
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-file-circle-question"></i>
+                                </div>
+
+                                <h3>No Policies Available</h3>
+
+                                <p>
+                                    There are currently no insurance policies available.
+                                    Please check again later.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

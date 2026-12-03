@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>About Us | MaliYangu Insurance</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F4F8FC;
+            color: #334E68;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .about-hero {
+            background: linear-gradient(120deg, #102A43, #1677D2);
+            padding: 85px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.14);
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .about-hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #E4F1FF;
+        }
+
+        .about-container {
+            max-width: 1100px;
+            margin: -35px auto 0;
+            padding: 0 20px 70px;
+            position: relative;
+        }
+
+        .intro-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(16,42,67,0.07);
+            border: 1px solid #E5EDF5;
+            margin-bottom: 30px;
+        }
+
+        .section-label {
+            color: #1677D2;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .intro-card h2,
+        .mission-card h2,
+        .values-section h2 {
+            color: #102A43;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .intro-card p,
+        .mission-card p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #64748B;
+            margin-bottom: 13px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+
+        .mission-card {
+            background: white;
+            border: 1px solid #E5EDF5;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 16px rgba(16,42,67,0.04);
+        }
+
+        .mission-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #E6F2FF;
+            color: #1677D2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .values-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .values-section > p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            text-align: left;
+        }
+
+        .value-card {
+            background: white;
+            border: 1px solid #E5EDF5;
+            border-radius: 13px;
+            padding: 25px 20px;
+        }
+
+        .value-card i {
+            font-size: 23px;
+            color: #1677D2;
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            color: #102A43;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .value-card p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .about-cta {
+            background: #102A43;
+            border-radius: 16px;
+            padding: 40px 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .about-cta h2 {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .about-cta p {
+            color: #D5E5F5;
+            font-size: 14px;
+            margin-bottom: 23px;
+            line-height: 1.7;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #1677D2;
+            color: white;
+            padding: 13px 27px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .home-btn:hover {
+            background: white;
+            color: #102A43;
+        }
+
+        @media(max-width: 768px) {
+            .about-hero {
+                padding: 65px 20px;
+            }
+
+            .about-hero h1 {
+                font-size: 31px;
+            }
+
+            .about-hero p {
+                font-size: 14px;
+            }
+
+            .intro-card {
+                padding: 25px;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    {% include "insurance/navbar.html" %}
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+
+        <div class="hero-label">
+            About MaliYangu
+        </div>
+
+        <h1>Protecting What Matters Most</h1>
+
+        <p>
+            MaliYangu is an insurance management platform designed to make
+            insurance information and policy management more accessible,
+            organised and convenient.
+        </p>
+
+    </section>
+
+
+    <main class="about-container">
+
+        <!-- Introduction -->
+        <section class="intro-card">
+
+            <div class="section-label">Who We Are</div>
+
+            <h2>Your Insurance Management Partner</h2>
+
+            <p>
+                MaliYangu is a digital platform developed to simplify the way
+                insurance policies and customer information are managed.
+                We provide a centralised environment where users can explore
+                available insurance policies, submit applications and keep
+                track of their policy information.
+            </p>
+
+            <p>
+                Our platform also provides administrators with tools to manage
+                insurance categories, policies, customer records and policy
+                applications efficiently.
+            </p>
+
+            <p>
+                We believe that managing insurance information should be
+                straightforward, transparent and convenient. Through technology,
+                MaliYangu aims to improve the overall insurance management
+                experience.
+            </p>
+
+        </section>
+
+
+        <!-- Mission and Vision -->
+        <section class="mission-grid">
+
+            <div class="mission-card">
+
+                <div class="mission-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+
+                <h2>Our Mission</h2>
+
+                <p>
+                    To simplify insurance management by providing a convenient
+                    digital platform that helps users access policy information,
+                    submit applications and manage insurance records efficiently.
+                </p>
+
+            </div>
+
+
+            <div class="mission-card">
+
+                <div class="mission-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+
+                <h2>Our Vision</h2>
+
+                <p>
+                    To become a trusted and accessible digital platform that
+                    supports better insurance management through innovation,
+                    simplicity and customer-focused technology.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Core Values -->
+        <section class="values-section">
+
+            <div class="section-label">What Guides Us</div>
+
+            <h2>Our Core Values</h2>
+
+            <p>
+                The principles that guide the design and operation of MaliYangu.
+            </p>
+
+
+            <div class="values-grid">
+
+                <div class="value-card">
+
+                    <i class="fas fa-shield-alt"></i>
+
+                    <h3>Trust and Security</h3>
+
+                    <p>
+                        We value responsible management of customer information
+                        and aim to provide a dependable platform.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card">
+
+                    <i class="fas fa-handshake"></i>
+
+                    <h3>Transparency</h3>
+
+                    <p>
+                        We believe that clear policy information and organised
+                        records support informed decisions.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card">
+
+                    <i class="fas fa-lightbulb"></i>
+
+                    <h3>Innovation</h3>
+
+                    <p>
+                        We embrace technology to improve accessibility and
+                        simplify everyday insurance management tasks.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Call to Action -->
+        <section class="about-cta">
+
+            <h2>Explore MaliYangu Today</h2>
+
+            <p>
+                Discover a simpler way to explore and manage insurance policy
+                information through our digital platform.
+            </p>
+
+            <a href="/" class="home-btn">
+                <i class="fas fa-home"></i>
+                Explore Our Website
+            </a>
+
+        </section>
+
+    </main>
+
+
+    {% include "insurance/footer.html" %}
+
+</body>
+
+</html>

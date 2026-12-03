@@ -1,0 +1,328 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | MaliYangu</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #F4F8FC;
+            color: #102A43;
+        }
+
+        .welcome-section {
+            min-height: 620px;
+            padding: 85px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #102A43 0%, #164E7A 60%, #1677D2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before,
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .welcome-section::before {
+            width: 400px;
+            height: 400px;
+            top: -150px;
+            right: -100px;
+        }
+
+        .welcome-section::after {
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            left: -80px;
+        }
+
+        .welcome-content {
+            width: 100%;
+            max-width: 850px;
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-size: 38px;
+        }
+
+        .welcome-content h1 {
+            font-size: clamp(34px, 6vw, 54px);
+            font-weight: 800;
+            margin: 0 0 18px;
+            line-height: 1.2;
+        }
+
+        .welcome-content h1 span {
+            color: #8BC8FF;
+        }
+
+        .welcome-subtitle {
+            font-size: 19px;
+            font-weight: 500;
+            color: #E1EEFA;
+            margin-bottom: 18px;
+        }
+
+        .welcome-description {
+            max-width: 650px;
+            margin: 0 auto 32px;
+            color: #D2E2F1;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .welcome-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .welcome-btn {
+            min-width: 180px;
+            padding: 15px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.2s ease;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-signup {
+            background: #ffffff;
+            color: #102A43;
+        }
+
+        .btn-login {
+            background: #1677D2;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+
+        .welcome-btn:hover {
+            transform: translateY(-3px);
+            text-decoration: none;
+        }
+
+        .btn-signup:hover {
+            background: #E8F3FF;
+            color: #102A43;
+        }
+
+        .btn-login:hover {
+            background: #0D5EAC;
+            color: #ffffff;
+        }
+
+        .features-section {
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .features-section h2 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #102A43;
+        }
+
+        .features-intro {
+            color: #718096;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .features-grid {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #E5EDF5;
+            border-radius: 15px;
+            padding: 30px 22px;
+            box-shadow: 0 6px 20px rgba(16,42,67,0.04);
+        }
+
+        .feature-card i {
+            font-size: 28px;
+            color: #1677D2;
+            margin-bottom: 17px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 10px;
+            color: #102A43;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        @media (max-width: 700px) {
+                    .welcome-section {
+            min-height: 620px;
+            padding: 85px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(16, 42, 67, 0.85) 0%,
+                    rgba(22, 78, 122, 0.72) 60%,
+                    rgba(22, 119, 210, 0.65) 100%
+                ),
+                url('{% static "image/homepage.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+            .welcome-subtitle {
+                font-size: 16px;
+            }
+
+            .welcome-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .welcome-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-section {
+                padding: 45px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include "insurance/navbar.html" %}
+
+    <main>
+            <section class="welcome-section" style="background: linear-gradient(135deg, rgba(16, 42, 67, 0.82) 0%, rgba(22, 78, 122, 0.70) 60%, rgba(22, 119, 210, 0.62) 100%), url('{% static "image/homepage.jpg" %}') center/cover no-repeat;">
+            <div class="welcome-content">
+
+                <div class="welcome-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+
+                <h1>Hello, <span>Customer!</span></h1>
+
+                <p class="welcome-subtitle">
+                    Welcome to MaliYangu Insurance Management System
+                </p>
+
+                <p class="welcome-description">
+                    Your journey towards convenient insurance management starts here.
+                    Create an account or log in to access your account and explore
+                    the available insurance services.
+                </p>
+
+                <div class="welcome-actions">
+                    <a class="welcome-btn btn-signup" href="customersignup">
+                        <i class="fas fa-user-plus"></i>
+                        Create Your Account
+                    </a>
+
+                    <a class="welcome-btn btn-login" href="customerlogin">
+                        <i class="fas fa-right-to-bracket"></i>
+                        Login to Your Account
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2>Why Use MaliYangu?</h2>
+
+            <p class="features-intro">
+                A convenient way to access your insurance services.
+            </p>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Personal Account</h3>
+                    <p>Create your account and access your insurance information in one place.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-file-contract"></i>
+                    <h3>Policy Management</h3>
+                    <p>Access information about your insurance policies through your account.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Customer Support</h3>
+                    <p>Use the available support features to communicate your questions.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    {% include "insurance/footer.html" %}
+
+</body>
+</html>
